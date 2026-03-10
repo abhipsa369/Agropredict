@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AgroPredict | Smart Crop Recommendation</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="background-circles">
+        <div class="circle c1"></div>
+        <div class="circle c2"></div>
+    </div>
+
+    <div class="container">
+        <header>
+            <h1>🌾 AgroPredict</h1>
+            <p>Enter soil details to find the perfect crop</p>
+        </header>
+
+        <form action="/predict" method="POST" id="predictionForm">
+            <div class="input-grid">
+                <div class="input-group">
+                    <input type="number" name="N" id="N" required placeholder=" ">
+                    <label for="N">Nitrogen (N)</label>
+                </div>
+                <div class="input-group">
+                    <input type="number" name="P" id="P" required placeholder=" ">
+                    <label for="P">Phosphorus (P)</label>
+                </div>
+                <div class="input-group">
+                    <input type="number" name="K" id="K" required placeholder=" ">
+                    <label for="K">Potassium (K)</label>
+                </div>
+                <div class="input-group">
+                    <input type="number" step="0.01" name="temperature" id="temp" required placeholder=" ">
+                    <label for="temp">Temp (°C)</label>
+                </div>
+                <div class="input-group">
+                    <input type="number" step="0.01" name="humidity" id="hum" required placeholder=" ">
+                    <label for="hum">Humidity (%)</label>
+                </div>
+                <div class="input-group">
+                    <input type="number" step="0.01" name="ph" id="ph" required placeholder=" ">
+                    <label for="ph">pH Level</label>
+                </div>
+            </div>
+            
+            <div class="input-group full-width">
+                <input type="number" step="0.01" name="rainfall" id="rain" required placeholder=" ">
+                <label for="rain">Rainfall (mm)</label>
+            </div>
+
+            <button type="submit" class="predict-btn">Generate Prediction</button>
+        </form>
+
+        {% if prediction_text %}
+        <div class="result-card animate-pop">
+            <h3>Recommended Result:</h3>
+            <p class="crop-name">{{ prediction_text }}</p>
+        </div>
+        {% endif %}
+    </div>
+</body>
+</html>
